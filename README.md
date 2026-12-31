@@ -1,65 +1,101 @@
 # Deteksi Kardus (YOLO) & Penyusunan Muatan Kontainer 3D (20 ft / 40 ft)
 
-Repositori rilis bersih berisi dataset nyata LSCD yang sudah melalui QC & bebas kebocoran antar split, bobot model YOLOv8n terbaik, skrip pipeline lengkap, hasil evaluasi, uji foto internet berlisensi Creative Commons, serta hasil penyusunan kontainer 3D (PNG 300 dpi + koordinat CSV).
+Repositori publik berisi dataset nyata **LSCD** yang sudah melalui QC & bebas kebocoran antar split, bobot model **YOLOv8n** terbaik, skrip pipeline lengkap, hasil evaluasi & uji foto internet berlisensi Creative Commons, serta hasil penyusunan kontainer 3D (PNG HD A4 landscape + koordinat CSV).
 
-> **Catatan Lisensi Data:** Subset gambar gudang berasal dari **LSCD (Stacked Carton Dataset)** ([yancie-yjr/scd.github.io](https://github.com/yancie-yjr/scd.github.io)) berlisensi **`CC BY-NC-SA 4.0`** (penggunaan **akademik / non-komersial**). Detail URL & tanggal pengambilan tiap file tercatat di `dataset/manifest.csv`. Label menggunakan anotasi asli LSCD (`v1_original`), **tidak diverifikasi manual** dan tidak diubah berdasarkan prediksi model.
+> **Lisensi Data & Catatan Kejujuran:** Gambar gudang berasal dari **LSCD (Stacked Carton Dataset)** ([yancie-yjr/scd.github.io](https://github.com/yancie-yjr/scd.github.io)) berlisensi **`CC BY-NC-SA 4.0`** (penggunaan **akademik / non-komersial**). Detail URL sumber, lisensi, dan tanggal pengambilan tercatat di `dataset/manifest.csv`. Label menggunakan anotasi asli LSCD (`v1_original`), **tidak diverifikasi manual** dan tidak diubah berdasarkan prediksi model.
 
 ---
 
-## 1. Struktur Folder
+## 1. Ringkasan Hasil Model Akhir (`best.pt` — `yolov8n`, 60 epoch, `imgsz=640`)
+Threshold dipilih **hanya dari `val`** (`conf = 0.65`, `F1 = 0.9694`), lalu dievaluasi **1×** pada `test` set terkunci SHA-256 (`50` gambar, `571` instance):
+
+| Metrik | `val` (50 gbr, 543 inst) | `test` Terkunci (50 gbr, 571 inst) | Target | Status |
+| --- | ---: | ---: | :---: | :---: |
+| **Precision** | `0.9701` | **`0.9606`** | `≥ 0.95` | Tercapai |
+| **Recall** | `0.9566` | **`0.9400`** | `≥ 0.93` | Tercapai |
+| **mAP@50** | `0.9803` | **`0.9813`** | `≥ 0.95` | Tercapai |
+| **mAP@50-95** | `0.8712` | **`0.8853`** | `≥ 0.78` | Tercapai |
+
+### Perbandingan Seluruh Eksperimen & Statistik Dataset
+![Perbandingan Model](hasil_evaluasi/03_model_comparison.png)
+
+| Statistik Dataset | `train` | `val` (dikunci) | `test` (dikunci) |
+| --- | ---: | ---: | ---: |
+| **Jumlah Gambar** | `526` | `50` | `50` |
+| **Jumlah Instance (`carton`)** | `5.642` | `543` | `571` |
+| **Rata-rata Kardus/Foto** | `10.73` | `10.86` | `11.42` |
+
+![Ringkasan Dataset](hasil_evaluasi/01_dataset_overview.png)
+![Statistik Bbox & Kecerahan](hasil_evaluasi/02_bbox_and_brightness_stats.png)
+
+---
+
+## 2. Confusion Matrix, Kurva PR/F1 & Kurva Training (`test` Terkunci)
+Pada default Ultralytics (`conf = 0.25`): **553 True Positive (97%)**, **18 False Negative (3%)**, **50 False Positive**.
+
+| Confusion Matrix (Jumlah) | Confusion Matrix (Normalisasi) |
+| :---: | :---: |
+| ![Confusion Matrix](hasil_evaluasi/confusion_matrix.png) | ![Confusion Matrix Normalized](hasil_evaluasi/confusion_matrix_normalized.png) |
+
+| Kurva PR (`test`) | Kurva F1 (`test`) |
+| :---: | :---: |
+| ![PR Curve](hasil_evaluasi/BoxPR_curve.png) | ![F1 Curve](hasil_evaluasi/BoxF1_curve.png) |
+
+![Training Results](hasil_evaluasi/training_results.png)
+![Tuning Confidence Threshold pada val](hasil_evaluasi/04_val_conf_curve.png)
+
+---
+
+## 3. Contoh Hasil Deteksi pada `test` Terkunci (FP/FN Teratas, `conf = 0.65`)
+*(Hijau = Label GT asli LSCD, Oranye = Prediksi model)*
+
+| `lscd_train2017_5255_857.jpg` (FP=0, FN=8) | `lscd_train2017_1458_297.jpg` (FP=4, FN=0) |
+| :---: | :---: |
+| ![Test Example 1](hasil_evaluasi/contoh_fp_fn_test/err_lscd_train2017_5255_857.jpg) | ![Test Example 2](hasil_evaluasi/contoh_fp_fn_test/err_lscd_train2017_1458_297.jpg) |
+
+| `lscd_val2017_995_3162.jpg` (FP=1, FN=4) | `lscd_train2017_3320_3446.jpg` (FP=2, FN=2) |
+| :---: | :---: |
+| ![Test Example 3](hasil_evaluasi/contoh_fp_fn_test/err_lscd_val2017_995_3162.jpg) | ![Test Example 4](hasil_evaluasi/contoh_fp_fn_test/err_lscd_train2017_3320_3446.jpg) |
+
+---
+
+## 4. Uji Foto Internet Berlisensi Creative Commons (`conf = 0.45`)
+17 foto berlisensi CC (`CC0` / `PDM` / `CC BY` / `CC BY-SA`) dari Openverse API, **tidak dipakai training** (URL & lisensi di `hasil_uji_internet/internet_manifest.csv`, belum dinilai manusia).
+
+| Tumpukan Gudang | Truk / Kontainer | Tanpa Kardus (Negative Test) |
+| :---: | :---: | :---: |
+| ![Net 01](hasil_uji_internet/overlays/ov_net_01_tumpukan_gudang.jpg) | ![Net 08](hasil_uji_internet/overlays/ov_net_08_kontainer_truk.jpg) | ![Net 14](hasil_uji_internet/overlays/ov_net_14_tanpa_kardus.jpg) |
+| ![Net 03](hasil_uji_internet/overlays/ov_net_03_tumpukan_gudang.jpg) | ![Net 11](hasil_uji_internet/overlays/ov_net_11_kontainer_truk.jpg) | ![Net 16](hasil_uji_internet/overlays/ov_net_16_tanpa_kardus.jpg) |
+
+---
+
+## 5. Hasil Penyusunan Muatan Kontainer 3D (20 ft & 40 ft)
+Perbandingan **FFD**, **Extreme-Point Heuristic**, dan **Genetic Algorithm (sadar CoG)** pada data uji simulasi yang sama (10 box, `1.370 kg`). Batas pusat gravitasi (CoG) wajib **`40–60%`** untuk panjang (`X`) dan lebar (`Y`). Koordinat lengkap tersedia di `hasil_kontainer_3d/placements.csv` (tanpa penggeseran manual, tidak mengklaim optimal global).
+
+![Perbandingan Algoritma Kontainer](hasil_kontainer_3d/01_perbandingan_algoritma.png)
+
+| Tampilan 3D (`GA 20 ft` — LOLOS) | Denah per Lapisan (`GA 20 ft` — LOLOS) |
+| :---: | :---: |
+| ![3D GA 20ft](hasil_kontainer_3d/02_3d_ga_20ft_lolos.png) | ![Denah GA 20ft](hasil_kontainer_3d/03_denah_ga_20ft_lolos.png) |
+
+| Urutan Muat Bertahap (`GA 20 ft`) | Tabel Rincian & Audit Kendala (`GA 20 ft`) |
+| :---: | :---: |
+| ![Urutan GA 20ft](hasil_kontainer_3d/04_urutan_ga_20ft_lolos.png) | ![Tabel GA 20ft](hasil_kontainer_3d/05_tabel_dan_audit_ga_20ft.png) |
+
+---
+
+## 6. Struktur Folder & Cara Pakai Cepat
 ```text
-├── dataset/
-│   ├── images/{train,val,test}/         # 526 train / 50 val / 50 test (letterbox 640 px)
-│   ├── labels/{train,val,test}/         # 6.756 instance kelas tunggal: 0 = carton
-│   ├── dataset.yaml                     # Konfigurasi YOLO siap pakai (path relatif)
-│   ├── manifest.csv                     # Audit sumber URL, lisensi, tanggal, sesi
-│   ├── mitra_ukuran_template.csv        # Template input foto lapangan + meteran/timbangan
-│   └── packing_input_boxes_template.csv # Template input box (m, kg) untuk susun 3D
-├── model/
-│   ├── best.pt                          # Bobot terbaik (fast1_n_640_60ep_s42)
-│   ├── fast_final_report.json           # Ringkasan semua eksperimen & tuning conf val
-│   └── val_test_lock_50.json            # Kunci SHA-256 untuk val (50) & test (50)
-├── hasil_evaluasi/                      # Confusion matrix, PR/F1, statistik dataset, 8 contoh FP/FN test
-├── hasil_uji_internet/                  # 17 foto CC dari Openverse + manifest + galeri review HTML
-├── hasil_kontainer_3d/                  # 5 PNG HD A4 (tanpa PDF) + placements.csv + hasil_audit.json
-└── scripts/                             # Seluruh skrip Python pipeline (unduh, QC, train, ukuran, 3D)
+├── dataset/            # 626 gambar + label YOLO, dataset.yaml, manifest.csv, template CSV
+├── model/              # best.pt, fast_final_report.json, val_test_lock_50.json
+├── hasil_evaluasi/     # Confusion matrix, PR/F1, grafik dataset & perbandingan, contoh FP/FN
+├── hasil_uji_internet/ # 17 foto CC + manifest + galeri HTML interaktif
+├── hasil_kontainer_3d/ # 5 PNG HD A4 (tanpa PDF), placements.csv, hasil_audit.json
+└── scripts/            # Seluruh skrip Python pipeline (unduh, QC, train, ukuran, 3D)
 ```
 
----
-
-## 2. Dataset Bersih (`626` Gambar | `6.756` Instance)
-| Split | Gambar | Instance (`carton`) | Status |
-| --- | ---: | ---: | --- |
-| **`train`** | **526** | **5.642** | Lolos QC & filter kebocoran adegan (`ResNet18 + ORB + pHash`) |
-| **`val`** | **50** | **543** | Terkunci SHA-256 |
-| **`test`** | **50** | **571** | Terkunci SHA-256 (dievaluasi 1× di akhir) |
-
----
-
-## 3. Hasil Model Akhir (`best.pt` — `yolov8n`, 60 epoch, `imgsz=640`, `cos_lr=True`)
-Threshold dipilih dari `val` (`conf = 0.65`, `F1 = 0.9694`), lalu dievaluasi **1×** pada `test` terkunci:
-
-| Metrik | `val` (50 gbr, 543 inst) | `test` Terkunci (50 gbr, 571 inst) |
-| --- | ---: | ---: |
-| **Precision** | `0.9701` | **`0.9606`** |
-| **Recall** | `0.9566` | **`0.9400`** |
-| **mAP@50** | `0.9803` | **`0.9813`** |
-| **mAP@50-95** | `0.8712` | **`0.8853`** |
-
-Confusion matrix `test` (default Ultralytics `conf = 0.25`): **553 TP (97%)**, **18 FN (3%)**, **50 FP**.
-
----
-
-## 4. Penyusunan Muatan Kontainer 3D (20 ft & 40 ft)
-- Perbandingan **FFD**, **Extreme-Point Heuristic**, dan **Genetic Algorithm (sadar CoG)** pada data uji simulasi yang sama (10 box, `1.370 kg`, batas CoG wajib **`40–60%`** untuk X & Y).
-- **GA (sadar CoG)**: **LOLOS** di `20ft` (`CoG X=50.0%, Y=50.0%`) dan `40ft` (`CoG X=50.0%, Y=50.0%`). FFD & Extreme-Point ditandai **GAGAL** karena menumpuk di dinding belakang (`CoG X=19.0%` / `9.3%`).
-- Tidak mengklaim optimal global; semua koordinat PNG & `placements.csv` berasal murni dari output algoritma.
-
----
-
-## 5. Cara Pakai Cepat
 ```bash
-# Deteksi pada folder gambar
+# Deteksi kardus dengan model terbaik
 yolo detect predict model=model/best.pt source=path/ke/gambar conf=0.65 imgsz=640
 
 # Susun kontainer 3D dari CSV ukuran asli
