@@ -1,0 +1,284 @@
+[
+  {
+    "slug": "ffd_20ft",
+    "kontainer": "20ft",
+    "metode": "FFD (First-Fit Decreasing)",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 23.84,
+    "berat_kg": 1370.0,
+    "berat_pct": 6.31,
+    "cog_pct": [
+      19.0,
+      40.1,
+      37.6
+    ],
+    "waktu_s": 0.0017,
+    "status": "GAGAL",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "GAGAL",
+        "alasan": "C1: X=19.0%, Y=40.1% (wajib 40-60%)"
+      }
+    }
+  },
+  {
+    "slug": "ep_20ft",
+    "kontainer": "20ft",
+    "metode": "Extreme-Point Heuristic",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 23.84,
+    "berat_kg": 1370.0,
+    "berat_pct": 6.31,
+    "cog_pct": [
+      19.0,
+      40.1,
+      37.6
+    ],
+    "waktu_s": 0.0008,
+    "status": "GAGAL",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "GAGAL",
+        "alasan": "C1: X=19.0%, Y=40.1% (wajib 40-60%)"
+      }
+    }
+  },
+  {
+    "slug": "ga_20ft",
+    "kontainer": "20ft",
+    "metode": "Genetic Algorithm (sadar CoG)",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 23.84,
+    "berat_kg": 1370.0,
+    "berat_pct": 6.31,
+    "cog_pct": [
+      50.0,
+      50.0,
+      29.4
+    ],
+    "waktu_s": 1.5353,
+    "status": "LOLOS",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "LOLOS",
+        "alasan": "CoG panjang (X) dan lebar (Y) keduanya dalam rentang 40%-60%."
+      }
+    }
+  },
+  {
+    "slug": "ffd_40ft",
+    "kontainer": "40ft",
+    "metode": "FFD (First-Fit Decreasing)",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 11.69,
+    "berat_kg": 1370.0,
+    "berat_pct": 5.13,
+    "cog_pct": [
+      9.3,
+      40.1,
+      37.6
+    ],
+    "waktu_s": 0.0015,
+    "status": "GAGAL",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "GAGAL",
+        "alasan": "C1: X=9.3%, Y=40.1% (wajib 40-60%)"
+      }
+    }
+  },
+  {
+    "slug": "ep_40ft",
+    "kontainer": "40ft",
+    "metode": "Extreme-Point Heuristic",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 11.69,
+    "berat_kg": 1370.0,
+    "berat_pct": 5.13,
+    "cog_pct": [
+      9.3,
+      40.1,
+      37.6
+    ],
+    "waktu_s": 0.0008,
+    "status": "GAGAL",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "GAGAL",
+        "alasan": "C1: X=9.3%, Y=40.1% (wajib 40-60%)"
+      }
+    }
+  },
+  {
+    "slug": "ga_40ft",
+    "kontainer": "40ft",
+    "metode": "Genetic Algorithm (sadar CoG)",
+    "box_termuat": "10/10",
+    "n_kontainer": 1,
+    "volume_pct": 11.69,
+    "berat_kg": 1370.0,
+    "berat_pct": 5.13,
+    "cog_pct": [
+      50.0,
+      50.0,
+      26.7
+    ],
+    "waktu_s": 1.6337,
+    "status": "LOLOS",
+    "checks": {
+      "tabrakan": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang tumpang tindih."
+      },
+      "keluar_kontainer": {
+        "status": "LOLOS",
+        "alasan": "Seluruh box berada di dalam batas dalam kontainer."
+      },
+      "box_melayang": {
+        "status": "LOLOS",
+        "alasan": "Tidak ada box yang melayang tanpa tumpuan."
+      },
+      "tumpuan_cukup": {
+        "status": "LOLOS",
+        "alasan": "Seluruh tumpuan dasar >= 80%."
+      },
+      "batas_tumpukan": {
+        "status": "LOLOS",
+        "alasan": "Seluruh beban di atas box masih dalam batas stackable/max_stack_kg."
+      },
+      "payload": {
+        "status": "LOLOS",
+        "alasan": "Berat total <= payload maksimum kontainer."
+      },
+      "pusat_gravitasi": {
+        "status": "LOLOS",
+        "alasan": "CoG panjang (X) dan lebar (Y) keduanya dalam rentang 40%-60%."
+      }
+    }
+  }
+]

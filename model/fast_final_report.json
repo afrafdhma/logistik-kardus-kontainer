@@ -1,0 +1,259 @@
+{
+  "val_test_lock_intact": true,
+  "label_note": "Label asli LSCD (v1_original), TIDAK diverifikasi manual dan TIDAK diubah berdasarkan prediksi model.",
+  "dataset_counts": {
+    "train": {
+      "images": 526,
+      "instances": 5642
+    },
+    "val": {
+      "images": 50,
+      "instances": 543
+    },
+    "test": {
+      "images": 50,
+      "instances": 571
+    }
+  },
+  "all_experiments_val": [
+    {
+      "name": "exp1_baseline_n_640_30ep",
+      "model": "yolov8n.pt",
+      "imgsz": 640,
+      "epochs_requested": 30,
+      "batch_used": 8,
+      "seed": 42,
+      "status": "ok",
+      "best_weights": "runs\\exp_suite\\exp1_baseline_n_640_30ep\\weights\\best.pt",
+      "val": {
+        "precision": 0.9666,
+        "recall": 0.9601,
+        "mAP50": 0.9807,
+        "mAP50_95": 0.8227
+      }
+    },
+    {
+      "name": "fast1_n_640_60ep_s42",
+      "model": "yolov8n.pt",
+      "imgsz": 640,
+      "epochs_requested": 60,
+      "batch_used": 8,
+      "seed": 42,
+      "status": "ok",
+      "best_weights": "runs\\exp_suite\\fast1_n_640_60ep_s42\\weights\\best.pt",
+      "val": {
+        "precision": 0.9701,
+        "recall": 0.9566,
+        "mAP50": 0.9803,
+        "mAP50_95": 0.8712
+      }
+    },
+    {
+      "name": "fast2_s_640_50ep_s42",
+      "model": "yolov8s.pt",
+      "imgsz": 640,
+      "epochs_requested": 50,
+      "batch_used": 8,
+      "seed": 42,
+      "status": "ok",
+      "best_weights": "runs\\exp_suite\\fast2_s_640_50ep_s42\\weights\\best.pt",
+      "val": {
+        "precision": 0.967,
+        "recall": 0.9721,
+        "mAP50": 0.9873,
+        "mAP50_95": 0.8695
+      }
+    },
+    {
+      "name": "fast3_yolov8n_60ep_s123",
+      "model": "yolov8n.pt",
+      "imgsz": 640,
+      "epochs_requested": 60,
+      "batch_used": 8,
+      "seed": 123,
+      "status": "ok",
+      "best_weights": "runs\\exp_suite\\fast3_yolov8n_60ep_s123\\weights\\best.pt",
+      "val": {
+        "precision": 0.9665,
+        "recall": 0.9669,
+        "mAP50": 0.9833,
+        "mAP50_95": 0.8654
+      }
+    }
+  ],
+  "best_config_selected_from_val": {
+    "name": "fast1_n_640_60ep_s42",
+    "model": "yolov8n.pt",
+    "imgsz": 640,
+    "seed": 42,
+    "best_weights": "runs\\exp_suite\\fast1_n_640_60ep_s42\\weights\\best.pt",
+    "val_metrics": {
+      "precision": 0.9701,
+      "recall": 0.9566,
+      "mAP50": 0.9803,
+      "mAP50_95": 0.8712
+    }
+  },
+  "val_tuned_conf": {
+    "conf": 0.65,
+    "precision": 0.9757,
+    "recall": 0.9632,
+    "f1": 0.9694,
+    "TP": 523,
+    "FP": 13,
+    "FN": 20
+  },
+  "val_conf_grid": [
+    {
+      "conf": 0.2,
+      "precision": 0.9015,
+      "recall": 0.9779,
+      "f1": 0.9382,
+      "TP": 531,
+      "FP": 58,
+      "FN": 12
+    },
+    {
+      "conf": 0.25,
+      "precision": 0.917,
+      "recall": 0.9761,
+      "f1": 0.9456,
+      "TP": 530,
+      "FP": 48,
+      "FN": 13
+    },
+    {
+      "conf": 0.3,
+      "precision": 0.9248,
+      "recall": 0.9742,
+      "f1": 0.9489,
+      "TP": 529,
+      "FP": 43,
+      "FN": 14
+    },
+    {
+      "conf": 0.35,
+      "precision": 0.9297,
+      "recall": 0.9742,
+      "f1": 0.9514,
+      "TP": 529,
+      "FP": 40,
+      "FN": 14
+    },
+    {
+      "conf": 0.4,
+      "precision": 0.9413,
+      "recall": 0.9742,
+      "f1": 0.9575,
+      "TP": 529,
+      "FP": 33,
+      "FN": 14
+    },
+    {
+      "conf": 0.45,
+      "precision": 0.9514,
+      "recall": 0.9724,
+      "f1": 0.9617,
+      "TP": 528,
+      "FP": 27,
+      "FN": 15
+    },
+    {
+      "conf": 0.5,
+      "precision": 0.9564,
+      "recall": 0.9705,
+      "f1": 0.9634,
+      "TP": 527,
+      "FP": 24,
+      "FN": 16
+    },
+    {
+      "conf": 0.55,
+      "precision": 0.9581,
+      "recall": 0.9687,
+      "f1": 0.9634,
+      "TP": 526,
+      "FP": 23,
+      "FN": 17
+    },
+    {
+      "conf": 0.6,
+      "precision": 0.9722,
+      "recall": 0.965,
+      "f1": 0.9686,
+      "TP": 524,
+      "FP": 15,
+      "FN": 19
+    },
+    {
+      "conf": 0.65,
+      "precision": 0.9757,
+      "recall": 0.9632,
+      "f1": 0.9694,
+      "TP": 523,
+      "FP": 13,
+      "FN": 20
+    }
+  ],
+  "locked_test_single_final_eval": {
+    "precision": 0.9606,
+    "recall": 0.94,
+    "mAP50": 0.9813,
+    "mAP50_95": 0.8853
+  },
+  "targets_met_on_test": {
+    "recall_ge_0_93": true,
+    "mAP50_ge_0_95": true,
+    "mAP50_95_ge_0_78": true
+  },
+  "test_fp_fn_examples": [
+    {
+      "file": "lscd_train2017_5255_857.jpg",
+      "FP": 0,
+      "FN": 8,
+      "total_err": 8
+    },
+    {
+      "file": "lscd_val2017_995_3162.jpg",
+      "FP": 1,
+      "FN": 4,
+      "total_err": 5
+    },
+    {
+      "file": "lscd_train2017_1458_297.jpg",
+      "FP": 4,
+      "FN": 0,
+      "total_err": 4
+    },
+    {
+      "file": "lscd_train2017_3320_3446.jpg",
+      "FP": 2,
+      "FN": 2,
+      "total_err": 4
+    },
+    {
+      "file": "lscd_train2017_4219_2779.jpg",
+      "FP": 2,
+      "FN": 2,
+      "total_err": 4
+    },
+    {
+      "file": "lscd_train2017_5074_2022.jpg",
+      "FP": 0,
+      "FN": 4,
+      "total_err": 4
+    },
+    {
+      "file": "lscd_val2017_723_691.jpg",
+      "FP": 0,
+      "FN": 4,
+      "total_err": 4
+    },
+    {
+      "file": "lscd_train2017_2771_3322.jpg",
+      "FP": 0,
+      "FN": 3,
+      "total_err": 3
+    }
+  ]
+}

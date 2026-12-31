@@ -1,0 +1,61 @@
+metode,kontainer,container_idx,id,x,y,z,p,l,t,berat,urutan
+FFD (First-Fit Decreasing),20ft,1,P-01,0.0,0.0,0.0,1.2,1.0,1.0,220.0,1
+FFD (First-Fit Decreasing),20ft,1,P-02,0.0,1.0,0.0,1.2,1.0,1.0,210.0,2
+FFD (First-Fit Decreasing),20ft,1,F-01,0.0,0.0,1.0,1.2,1.0,0.9,150.0,3
+FFD (First-Fit Decreasing),20ft,1,S-01,0.0,1.0,1.0,1.0,0.8,0.9,130.0,4
+FFD (First-Fit Decreasing),20ft,1,S-02,1.2,0.0,0.0,1.0,0.8,0.9,125.0,5
+FFD (First-Fit Decreasing),20ft,1,S-03,1.2,0.8,0.0,1.1,0.9,0.85,145.0,6
+FFD (First-Fit Decreasing),20ft,1,S-04,1.2,0.8,0.85,1.1,0.9,0.85,140.0,7
+FFD (First-Fit Decreasing),20ft,1,R-01,1.2,0.0,0.9,0.9,0.8,0.7,95.0,8
+FFD (First-Fit Decreasing),20ft,1,R-02,1.2,0.0,1.6,0.9,0.8,0.7,90.0,9
+FFD (First-Fit Decreasing),20ft,1,R-03,1.2,1.7,0.0,0.8,0.6,0.6,65.0,10
+Extreme-Point Heuristic,20ft,1,P-01,0.0,0.0,0.0,1.2,1.0,1.0,220.0,1
+Extreme-Point Heuristic,20ft,1,P-02,0.0,1.0,0.0,1.2,1.0,1.0,210.0,2
+Extreme-Point Heuristic,20ft,1,F-01,0.0,0.0,1.0,1.2,1.0,0.9,150.0,3
+Extreme-Point Heuristic,20ft,1,S-01,0.0,1.0,1.0,1.0,0.8,0.9,130.0,4
+Extreme-Point Heuristic,20ft,1,S-02,1.2,0.0,0.0,1.0,0.8,0.9,125.0,5
+Extreme-Point Heuristic,20ft,1,S-03,1.2,0.8,0.0,1.1,0.9,0.85,145.0,6
+Extreme-Point Heuristic,20ft,1,S-04,1.2,0.8,0.85,1.1,0.9,0.85,140.0,7
+Extreme-Point Heuristic,20ft,1,R-01,1.2,0.0,0.9,0.9,0.8,0.7,95.0,8
+Extreme-Point Heuristic,20ft,1,R-02,1.2,0.0,1.6,0.9,0.8,0.7,90.0,9
+Extreme-Point Heuristic,20ft,1,R-03,1.2,1.7,0.0,0.8,0.6,0.6,65.0,10
+Genetic Algorithm (sadar CoG),20ft,1,F-01,1.5,0.0,0.0,1.0,1.2,0.9,150.0,1
+Genetic Algorithm (sadar CoG),20ft,1,P-01,1.5,1.2,0.0,1.2,1.0,1.0,220.0,2
+Genetic Algorithm (sadar CoG),20ft,1,P-02,2.5,0.0,0.0,1.0,1.2,1.0,210.0,3
+Genetic Algorithm (sadar CoG),20ft,1,S-02,2.7,1.2,0.0,0.8,1.0,0.9,125.0,4
+Genetic Algorithm (sadar CoG),20ft,1,S-01,3.5,1.2,0.0,1.0,0.8,0.9,130.0,5
+Genetic Algorithm (sadar CoG),20ft,1,R-01,3.5,0.0,0.0,0.8,0.9,0.7,95.0,6
+Genetic Algorithm (sadar CoG),20ft,1,S-04,2.7,1.2,0.9,1.1,0.9,0.85,140.0,7
+Genetic Algorithm (sadar CoG),20ft,1,S-03,2.5,0.0,1.0,0.9,1.1,0.85,145.0,8
+Genetic Algorithm (sadar CoG),20ft,1,R-02,1.5,1.2,1.0,0.8,0.9,0.7,90.0,9
+Genetic Algorithm (sadar CoG),20ft,1,R-03,4.5,1.2,0.0,0.8,0.6,0.6,65.0,10
+FFD (First-Fit Decreasing),40ft,1,P-01,0.0,0.0,0.0,1.2,1.0,1.0,220.0,1
+FFD (First-Fit Decreasing),40ft,1,P-02,0.0,1.0,0.0,1.2,1.0,1.0,210.0,2
+FFD (First-Fit Decreasing),40ft,1,F-01,0.0,0.0,1.0,1.2,1.0,0.9,150.0,3
+FFD (First-Fit Decreasing),40ft,1,S-01,0.0,1.0,1.0,1.0,0.8,0.9,130.0,4
+FFD (First-Fit Decreasing),40ft,1,S-02,1.2,0.0,0.0,1.0,0.8,0.9,125.0,5
+FFD (First-Fit Decreasing),40ft,1,S-03,1.2,0.8,0.0,1.1,0.9,0.85,145.0,6
+FFD (First-Fit Decreasing),40ft,1,S-04,1.2,0.8,0.85,1.1,0.9,0.85,140.0,7
+FFD (First-Fit Decreasing),40ft,1,R-01,1.2,0.0,0.9,0.9,0.8,0.7,95.0,8
+FFD (First-Fit Decreasing),40ft,1,R-02,1.2,0.0,1.6,0.9,0.8,0.7,90.0,9
+FFD (First-Fit Decreasing),40ft,1,R-03,1.2,1.7,0.0,0.8,0.6,0.6,65.0,10
+Extreme-Point Heuristic,40ft,1,P-01,0.0,0.0,0.0,1.2,1.0,1.0,220.0,1
+Extreme-Point Heuristic,40ft,1,P-02,0.0,1.0,0.0,1.2,1.0,1.0,210.0,2
+Extreme-Point Heuristic,40ft,1,F-01,0.0,0.0,1.0,1.2,1.0,0.9,150.0,3
+Extreme-Point Heuristic,40ft,1,S-01,0.0,1.0,1.0,1.0,0.8,0.9,130.0,4
+Extreme-Point Heuristic,40ft,1,S-02,1.2,0.0,0.0,1.0,0.8,0.9,125.0,5
+Extreme-Point Heuristic,40ft,1,S-03,1.2,0.8,0.0,1.1,0.9,0.85,145.0,6
+Extreme-Point Heuristic,40ft,1,S-04,1.2,0.8,0.85,1.1,0.9,0.85,140.0,7
+Extreme-Point Heuristic,40ft,1,R-01,1.2,0.0,0.9,0.9,0.8,0.7,95.0,8
+Extreme-Point Heuristic,40ft,1,R-02,1.2,0.0,1.6,0.9,0.8,0.7,90.0,9
+Extreme-Point Heuristic,40ft,1,R-03,1.2,1.7,0.0,0.8,0.6,0.6,65.0,10
+Genetic Algorithm (sadar CoG),40ft,1,F-01,3.93,0.0,0.0,1.2,1.0,0.9,150.0,1
+Genetic Algorithm (sadar CoG),40ft,1,P-02,3.93,1.0,0.0,1.0,1.2,1.0,210.0,2
+Genetic Algorithm (sadar CoG),40ft,1,S-02,4.93,1.0,0.0,1.0,0.8,0.9,125.0,3
+Genetic Algorithm (sadar CoG),40ft,1,S-01,5.93,1.0,0.0,1.0,0.8,0.9,130.0,4
+Genetic Algorithm (sadar CoG),40ft,1,P-01,6.93,1.0,0.0,1.2,1.0,1.0,220.0,5
+Genetic Algorithm (sadar CoG),40ft,1,R-03,5.13,0.0,0.0,0.8,0.6,0.6,65.0,6
+Genetic Algorithm (sadar CoG),40ft,1,R-01,5.93,0.0,0.0,0.8,0.9,0.7,95.0,7
+Genetic Algorithm (sadar CoG),40ft,1,S-03,6.93,1.0,1.0,1.1,0.9,0.85,145.0,8
+Genetic Algorithm (sadar CoG),40ft,1,S-04,4.93,1.0,0.9,1.1,0.9,0.85,140.0,9
+Genetic Algorithm (sadar CoG),40ft,1,R-02,6.73,0.0,0.0,0.9,0.8,0.7,90.0,10
